@@ -1,0 +1,345 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+
+<style>
+
+    .dashboard-header {
+        background: linear-gradient(135deg,#212529,#495057);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+    }
+
+
+    .dashboard-card {
+        border: none;
+        border-radius: 15px;
+        padding: 25px;
+        height: 100%;
+        transition: 0.3s;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        background: white;
+    }
+
+
+        .dashboard-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+
+
+    .icon-circle {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+        margin: auto;
+        margin-bottom: 15px;
+    }
+
+
+
+    .add-icon {
+        background: #dbeafe;
+        color: #2563eb;
+    }
+
+
+    .view-icon {
+        background: #dcfce7;
+        color: #16a34a;
+    }
+
+
+    .search-icon {
+        background: #fef3c7;
+        color: #d97706;
+    }
+
+
+    .logout-icon {
+        background: #fee2e2;
+        color: #dc2626;
+    }
+
+
+
+    .open-btn {
+        border-radius: 20px;
+        padding: 6px 25px;
+    }
+
+</style>
+
+
+
+
+<div class="container mt-4">
+
+
+    <!-- HEADER -->
+
+    <div class="dashboard-header">
+
+
+        <h2 class="fw-bold">
+
+            Invigilator Dashboard
+
+        </h2>
+
+
+        <p class="mb-0">
+
+            Manage students, marks, and records easily
+
+        </p>
+
+
+    </div>
+
+
+
+
+
+    <!-- CARDS -->
+
+    <div class="row g-4">
+
+
+
+
+
+        <!-- Add Student -->
+
+        <div class="col-md-3">
+
+            <a asp-controller="Invigilator"
+               asp-action="AddStudent"
+               class="text-decoration-none">
+
+
+                <div class="dashboard-card text-center">
+
+
+                    <div class="icon-circle add-icon">
+
+                        +
+
+                    </div>
+
+
+                    <h5 class="text-dark">
+
+                        Add Student
+
+                    </h5>
+
+
+                    <p class="text-muted small">
+
+                        Create new student record
+
+                    </p>
+
+
+                    <span class="btn btn-primary open-btn">
+
+                        Open
+
+                    </span>
+
+
+                </div>
+
+
+            </a>
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- View Students -->
+
+
+        <div class="col-md-3">
+
+
+            <a asp-controller="Invigilator"
+               asp-action="ViewStudents"
+               class="text-decoration-none">
+
+
+                <div class="dashboard-card text-center">
+
+
+                    <div class="icon-circle view-icon">
+
+                        👥
+
+                    </div>
+
+
+                    <h5 class="text-dark">
+
+                        View Students
+
+                    </h5>
+
+
+                    <p class="text-muted small">
+
+                        See all student records
+
+                    </p>
+
+
+                    <span class="btn btn-success open-btn">
+
+                        Open
+
+                    </span>
+
+
+                </div>
+
+
+            </a>
+
+
+        </div>
+
+
+
+
+
+
+
+
+        <!-- Search Student -->
+
+
+        <div class="col-md-3">
+
+
+            <a asp-controller="Invigilator"
+               asp-action="SearchStudent"
+               class="text-decoration-none">
+
+
+                <div class="dashboard-card text-center">
+
+
+                    <div class="icon-circle search-icon">
+
+                        🔍
+
+                    </div>
+
+
+                    <h5 class="text-dark">
+
+                        Search Student
+
+                    </h5>
+
+
+                    <p class="text-muted small">
+
+                        Find student by roll number
+
+                    </p>
+
+
+                    <span class="btn btn-warning open-btn">
+
+                        Open
+
+                    </span>
+
+
+                </div>
+
+
+            </a>
+
+
+        </div>
+
+
+
+
+
+
+
+
+        <!-- Logout -->
+
+
+        <div class="col-md-3">
+
+
+            <a asp-controller="Account"
+               asp-action="Logout"
+               class="text-decoration-none">
+
+
+                <div class="dashboard-card text-center">
+
+
+                    <div class="icon-circle logout-icon">
+
+                        ⏻
+
+                    </div>
+
+
+                    <h5 class="text-danger">
+
+                        Logout
+
+                    </h5>
+
+
+                    <p class="text-muted small">
+
+                        Sign out from system
+
+                    </p>
+
+
+                    <span class="btn btn-danger open-btn">
+
+                        Exit
+
+                    </span>
+
+
+                </div>
+
+
+            </a>
+
+
+        </div>
+
+
+
+
+    </div>
+
+
+
+</div>

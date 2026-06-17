@@ -1,0 +1,151 @@
+﻿@model StudentRecordManagementSystem.Models.Student
+@{
+    ViewData["Title"] = "Add Student";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm border-0">
+
+                <!-- HEADER -->
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Add Student</h5>
+                </div>
+
+                <div class="card-body">
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">
+                            @ViewBag.Error
+                        </div>
+                    }
+
+                    <form asp-controller="Invigilator"
+                          asp-action="AddStudent"
+                          method="post"
+                          autocomplete="off">
+
+                        <!-- Student Name -->
+                        <div class="mb-3">
+                            <label asp-for="StudentName" class="form-label"></label>
+                            <input asp-for="StudentName"
+                                   class="form-control"
+                                   autocomplete="off" />
+                            <span asp-validation-for="StudentName" class="text-danger"></span>
+                        </div>
+
+                        <!-- Credentials -->
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Username</label>
+                                <input name="username"
+                                       class="form-control"
+                                       autocomplete="off" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Password</label>
+                                <input name="password"
+                                       type="password"
+                                       class="form-control"
+                                       autocomplete="new-password" />
+                            </div>
+
+                        </div>
+
+                        <hr />
+
+                        <!-- MARKS -->
+                        <div class="row">
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Maths" class="form-label"></label>
+                                <input asp-for="Maths"
+                                       class="form-control"
+                                       type="number"
+                                       min="0"
+                                       max="100"
+                                       autocomplete="off" />
+                                <span asp-validation-for="Maths" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Physics" class="form-label"></label>
+                                <input asp-for="Physics"
+                                       class="form-control"
+                                       type="number"
+                                       min="0"
+                                       max="100"
+                                       autocomplete="off" />
+                                <span asp-validation-for="Physics" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Chemistry" class="form-label"></label>
+                                <input asp-for="Chemistry"
+                                       class="form-control"
+                                       type="number"
+                                       min="0"
+                                       max="100"
+                                       autocomplete="off" />
+                                <span asp-validation-for="Chemistry" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="English" class="form-label"></label>
+                                <input asp-for="English"
+                                       class="form-control"
+                                       type="number"
+                                       min="0"
+                                       max="100"
+                                       autocomplete="off" />
+                                <span asp-validation-for="English" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Programming" class="form-label"></label>
+                                <input asp-for="Programming"
+                                       class="form-control"
+                                       type="number"
+                                       min="0"
+                                       max="100"
+                                       autocomplete="off" />
+                                <span asp-validation-for="Programming" class="text-danger"></span>
+                            </div>
+
+                        </div>
+
+                        <!-- BUTTONS -->
+                        <div class="d-flex justify-content-end gap-2 mt-3">
+
+                            <a asp-controller="Invigilator"
+                               asp-action="Dashboard"
+                               class="btn btn-outline-secondary">
+                                ← Back
+                            </a>
+
+                            <button type="submit" class="btn btn-primary">
+                                Save Student
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

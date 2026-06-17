@@ -1,0 +1,115 @@
+﻿@model List<StudentRecordManagementSystem.Models.Student>
+@{
+    ViewData["Title"] = "View Students";
+}
+
+<div class="container mt-4">
+
+    <!-- HEADER WITH BACK BUTTON -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h4 class="mb-0">Students List</h4>
+
+        <a asp-controller="Invigilator"
+           asp-action="Dashboard"
+           class="btn btn-outline-secondary btn-sm">
+            ← Back
+        </a>
+
+    </div>
+
+    <!-- SUCCESS MESSAGE -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <!-- CARD -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover table-bordered mb-0 align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Roll No</th>
+                            <th>Name</th>
+                            <th>Maths</th>
+                            <th>Physics</th>
+                            <th>Chemistry</th>
+                            <th>English</th>
+                            <th>Programming</th>
+                            <th style="width: 180px;">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var student in Model)
+                            {
+                                <tr>
+
+                                    <td>@student.RollNumber</td>
+                                    <td>@student.StudentName</td>
+                                    <td>@student.Maths</td>
+                                    <td>@student.Physics</td>
+                                    <td>@student.Chemistry</td>
+                                    <td>@student.English</td>
+                                    <td>@student.Programming</td>
+
+                                    <td>
+
+                                        <div class="d-flex gap-2">
+
+                                            <a asp-action="EditMarks"
+                                               asp-route-rollNumber="@student.RollNumber"
+                                               class="btn btn-sm btn-warning">
+                                                Edit
+                                            </a>
+
+                                            <form asp-action="DisableStudent"
+                                                  method="post"
+                                                  onsubmit="return confirm('Are you sure you want to disable this student?');">
+
+                                                <input type="hidden" name="studentId" value="@student.StudentId" />
+
+                                                <button type="submit" class="btn btn-sm btn-danger">
+                                                    Disable
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-4">
+                                    No students found
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

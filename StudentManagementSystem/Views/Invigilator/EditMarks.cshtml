@@ -1,0 +1,126 @@
+﻿@model StudentRecordManagementSystem.Models.StudentEditMarksViewModel
+@{
+    ViewData["Title"] = "Edit Marks";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm border-0">
+
+                <!-- HEADER -->
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Edit Student Marks</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <div id="messageBox"></div>
+
+                    <!-- Hidden ID -->
+                    <input type="hidden" id="StudentId" value="@Model.StudentId" />
+
+                    <!-- STUDENT INFO -->
+                    <div class="row g-3 mb-3">
+
+                        <div class="col-md-6">
+                            <label class="form-label">Roll Number</label>
+                            <input class="form-control" value="@Model.RollNumber" readonly />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Student Name</label>
+                            <input class="form-control" value="@Model.StudentName" readonly />
+                        </div>
+
+                    </div>
+
+                    <hr />
+
+                    <!-- MARKS -->
+                    <h6 class="mb-3 text-muted">Marks Entry</h6>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-4">
+                            <label class="form-label">Maths <span class="text-danger">*</span></label>
+                            <input id="Maths"
+                                   class="form-control"
+                                   type="number"
+                                   min="0"
+                                   max="100"
+                                   value="@Model.Maths"
+                                   required />
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Physics <span class="text-danger">*</span></label>
+                            <input id="Physics"
+                                   class="form-control"
+                                   type="number"
+                                   min="0"
+                                   max="100"
+                                   value="@Model.Physics"
+                                   required />
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Chemistry <span class="text-danger">*</span></label>
+                            <input id="Chemistry"
+                                   class="form-control"
+                                   type="number"
+                                   min="0"
+                                   max="100"
+                                   value="@Model.Chemistry"
+                                   required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">English <span class="text-danger">*</span></label>
+                            <input id="English"
+                                   class="form-control"
+                                   type="number"
+                                   min="0"
+                                   max="100"
+                                   value="@Model.English"
+                                   required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Programming <span class="text-danger">*</span></label>
+                            <input id="Programming"
+                                   class="form-control"
+                                   type="number"
+                                   min="0"
+                                   max="100"
+                                   value="@Model.Programming"
+                                   required />
+                        </div>
+
+                    </div>
+
+                    <!-- BUTTONS -->
+                    <div class="d-flex justify-content-end mt-4 gap-2">
+
+                        <a asp-controller="Invigilator"
+                           asp-action="ViewStudents"
+                           class="btn btn-outline-secondary">
+                            ← Back
+                        </a>
+
+                        <button id="btnUpdate" class="btn btn-primary">
+                            Update Marks
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
